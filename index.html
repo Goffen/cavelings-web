@@ -17,6 +17,8 @@
     import init from "./cavelings.js";
     // Bevy keeps running after main returns (winit hands control to the browser), which surfaces as this "error": not a real one
     init().catch((e) => { if (!String(e).includes("Using exceptions for control flow")) throw e; });
+    // no browser menu on a right click over the game (its release went to the menu, and the game kept dragging)
+    document.addEventListener("contextmenu", (e) => { if (e.target.tagName === "CANVAS") e.preventDefault(); });
     new MutationObserver((_, obs) => {
       if (document.querySelector("canvas")) { document.getElementById("loading").remove(); obs.disconnect(); }
     }).observe(document.body, { childList: true });
